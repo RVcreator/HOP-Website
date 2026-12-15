@@ -459,11 +459,13 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
       <h3>Plan your gift</h3>
       <p id="match-note" class="small" aria-live="polite"></p>
       <form id="gift-form">
+        <label for="gift-currency">Currency</label><select id="gift-currency"><option value="USD">US dollars (USD)</option><option value="TZS">Tanzanian shillings (TZS)</option><option value="GBP">British pounds (GBP)</option></select>
+        <p id="currency-note" class="small" hidden>Converted amounts use Bank of Tanzania indicative rates from 14 December 2026.</p>
         <div class="filters" aria-label="Gift frequency"><button class="chip" type="button" data-mode="sponsor" aria-pressed="true">Monthly</button><button class="chip" type="button" data-mode="annual" aria-pressed="false">Annually</button><button class="chip" type="button" data-mode="once" aria-pressed="false">Give once</button></div>
         <div id="once-fields" hidden>
           <label>Preferred purpose<select id="cause"><option>Where most needed</option><option>Everyday care</option><option>Meals</option><option>Education</option><option>Health and wellbeing</option></select></label>
           <div class="preset" aria-label="Suggested amounts"><button class="chip" type="button" data-amount="25">$25</button><button class="chip" type="button" data-amount="50">$50</button><button class="chip" type="button" data-amount="100">$100</button><button class="chip" type="button" data-amount="">Other</button></div>
-          <label>Your gift in USD<input id="amount" type="number" min="1" step=".01" value="100" required disabled></label>
+          <label><span id="gift-amount-label">Your gift in USD</span><input id="amount" type="number" min="1" step=".01" value="100" required disabled></label>
         </div>
         <fieldset id="sponsor-options" disabled><legend>Number of children</legend><label><input type="radio" name="children" value="1" checked><span><strong>$120</strong><small>1 child</small></span></label><label><input type="radio" name="children" value="2" ><span><strong>$240</strong><small>2 children</small></span></label><label><input type="radio" name="children" value="3" ><span><strong>$360</strong><small>3 children</small></span></label><label><input type="radio" name="children" value="other"><span><strong>Other</strong><small>4 or more children</small></span></label>
           <div id="other-sponsorship" class="other-sponsorship" hidden>
@@ -550,7 +552,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
      photo (approved URL or data URI), alt, and reference (public-safe code). Use \u003c for any less-than signs in JSON. -->
 <script type="application/json" id="slide-data">[{"src": "assets/hop-home.webp", "title": "A place to belong.", "alt": "Children holding flowers outside with a caregiver", "cat": "Our home", "lead": "A place to", "em": "belong.", "position": "69% 62%"}, {"src": "assets/hop-learning.webp", "title": "Every lesson opens a door.", "alt": "A child writing in a notebook", "cat": "Education", "lead": "Every lesson opens", "em": "a door.", "position": "45% 61%"}, {"src": "assets/hop-together.webp", "title": "Make room for joy.", "alt": "Children taking part in a group activity", "cat": "Community", "lead": "Make room", "em": "for joy.", "position": "55% 48%"}, {"src": "assets/hop-school.webp", "title": "Ready to learn. Free to dream.", "alt": "Children in school uniforms standing together", "cat": "Education", "lead": "Ready to learn.", "em": "Free to dream.", "position": "55% 45%"}, {"src": "assets/hop-care.webp", "title": "Steady care. Brighter days.", "alt": "Children standing together indoors", "cat": "Care", "lead": "Steady care.", "em": "Brighter days.", "position": "54% 42%"}, {"src": "assets/hop-community.webp", "title": "Together, we grow.", "alt": "Children gathered outdoors", "cat": "Community", "lead": "Together,", "em": "we grow.", "position": "56% 46%"}, {"src": "assets/hop-childhood.webp", "title": "Let childhood be childhood.", "alt": "A child looking to the side during a group activity", "cat": "Community", "lead": "Let childhood", "em": "be childhood.", "position": "47% 42%"}]</script>
 <script type="application/json" id="profile-data">[]</script>
-<script src="assets/gifts.js?v=2"></script>
+<script src="assets/gifts.js?v=3"></script>
 <script>
 const get = id => document.getElementById(id);
 const nav = get('nav');
@@ -780,19 +782,40 @@ let mode = 'sponsor';
 let match = '';
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
 const sponsorship = get('sponsor-options');
-const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
+const currencySelect = get('gift-currency');
+let currency = HopGifts.currency(new URLSearchParams(location.search).get('currency'));
+currencySelect.value = currency;
+function updateCurrency() {
+  get('gift-amount-label').textContent = 'Your gift in ' + currency;
+  get('amount').step = currency === 'TZS' ? '1' : '.01';
+  get('amount').max = HopGifts.maxAmount;
+  get('currency-note').hidden = currency === 'USD';
+  for (const button of document.querySelectorAll('[data-amount]:not([data-amount=""])')) {
+    button.textContent = HopGifts.format(HopGifts.convert(Number(button.dataset.amount), 'USD', currency), currency);
+  }
+  updateSponsorship();
+}
+currencySelect.addEventListener('change', () => {
+  const previous = currency;
+  currency = currencySelect.value;
+  const amount = get('amount');
+  if (Number.isFinite(amount.valueAsNumber)) {
+    amount.value = HopGifts.convert(amount.valueAsNumber, previous, currency);
+  }
+  updateCurrency();
+});
 function updateSponsorship() {
   for (const radio of sponsorship.querySelectorAll('input[type="radio"]:not([value="other"])')) {
-    radio.parentElement.querySelector('strong').textContent = usd.format(HopGifts.amount(mode, Number(radio.value)));
+    radio.parentElement.querySelector('strong').textContent = HopGifts.format(HopGifts.amount(mode, Number(radio.value), currency), currency);
   }
   const quantity = get('other-children');
   const custom = mode !== 'once' && sponsorship.querySelector(':checked').value === 'other';
   get('other-sponsorship').hidden = !custom;
   quantity.disabled = !custom;
-  const total = HopGifts.amount(mode, quantity.valueAsNumber);
-  const valid = quantity.validity.valid && Number.isSafeInteger(total);
-  quantity.setCustomValidity(custom && Number.isFinite(quantity.valueAsNumber) && !Number.isSafeInteger(total) ? 'Enter a smaller whole number.' : '');
-  get('other-price').textContent = custom && valid ? usd.format(total) + (mode === 'annual' ? ' / year' : ' / month') : '—';
+  const total = HopGifts.amount(mode, quantity.valueAsNumber, currency);
+  quantity.setCustomValidity(custom && total > HopGifts.maxAmount ? 'Enter a smaller whole number.' : '');
+  const valid = quantity.validity.valid && Number.isFinite(total);
+  get('other-price').textContent = custom && valid ? HopGifts.format(total, currency) + (mode === 'annual' ? ' / year' : ' / month') : '—';
   get('sponsor-note').hidden = mode === 'once';
   get('sponsor-note').textContent = mode === 'annual' ? 'One annual payment.' : 'Per month.';
 }
@@ -826,12 +849,12 @@ document.addEventListener('click', event => {
   }
 });
 for (const button of document.querySelectorAll('[data-amount]')) button.onclick = () => {
-  get('amount').value = button.dataset.amount;
+  get('amount').value = button.dataset.amount ? HopGifts.convert(Number(button.dataset.amount), 'USD', currency) : '';
   if (!button.dataset.amount) get('amount').focus();
 };
 get('gift-form').addEventListener('submit', event => {
   event.preventDefault();
-  const params = new URLSearchParams({mode});
+  const params = new URLSearchParams({mode, currency});
   if (mode === 'once') {
     params.set('amount', String(get('amount').valueAsNumber));
     params.set('purpose', get('cause').value);
@@ -841,6 +864,8 @@ get('gift-form').addEventListener('submit', event => {
   }
   location.href = 'checkout.html?' + params;
 });
+get('amount').value = HopGifts.convert(100, 'USD', currency);
+updateCurrency();
 setMode('sponsor');
 get('donate-now').hidden = false;
 get('give-direct').hidden = true;
