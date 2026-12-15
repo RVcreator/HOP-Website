@@ -231,6 +231,14 @@ dialog img{max-height:64dvh;object-fit:contain;background:var(--mist)}
  .hop-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.6rem}
  .hop-stat:nth-child(odd){border-left:0}
 }
+.hop-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.6rem);margin-top:1.6rem}
+.hop-video-card{min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:1.1rem;box-shadow:0 12px 34px #102f4b09}
+.hop-video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--navy)}
+.hop-video-details{padding:1.15rem 1.3rem}
+.hop-video-details h3{font-size:1.2rem;margin-bottom:.55rem}
+.hop-video-details a{color:var(--blue)}
+@media(max-width:52rem){.hop-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:34rem){.hop-video-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -366,6 +374,36 @@ dialog img{max-height:64dvh;object-fit:contain;background:var(--mist)}
   <div id="home-photos" class="grid"></div>
   <noscript><p>Visit the <a href="https://wipahs.org/#gallery">WIPAHS gallery</a>.</p></noscript>
   <div class="actions"><a class="chip" href="#gallery/all">View all photos →</a><a href="#give" data-sponsor>Support the home →</a></div>
+</section>
+
+<section id="videos" class="tone block hop-videos" aria-labelledby="hop-videos-title">
+  <div class="wrap">
+    <h2 id="hop-videos-title">Our children <em>in their own voices.</em></h2>
+    <div class="hop-video-grid">
+      <article class="hop-video-card">
+        <iframe src="https://www.youtube-nocookie.com/embed/YsEbl8fr4Fs" title="Dua e Tawbah on Laylatul Qadr by Haven of Peace Home" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="hop-video-details">
+          <h3>Dua e Tawbah on Laylatul Qadr</h3>
+          <a href="https://www.youtube.com/watch?v=YsEbl8fr4Fs">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="hop-video-card">
+        <iframe src="https://www.youtube-nocookie.com/embed/I7mcY44MHjk" title="Mera Maula Ali by Haven of Peace Home" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="hop-video-details">
+          <h3>Mera Maula Ali</h3>
+          <a href="https://www.youtube.com/watch?v=I7mcY44MHjk">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="hop-video-card">
+        <iframe src="https://www.youtube-nocookie.com/embed/xYMtRmuab4E" title="Dua e Tawassul by Haven of Peace Home" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="hop-video-details">
+          <h3>Dua e Tawassul</h3>
+          <a href="https://www.youtube.com/watch?v=xYMtRmuab4E">Watch on YouTube →</a>
+        </div>
+      </article>
+    </div>
+    <div class="cta"><a class="chip" href="https://www.youtube.com/@wipahstanzania4691">More from WIPAHS Tanzania →</a></div>
+  </div>
 </section>
 
 <section id="give" class="give-feature block">
