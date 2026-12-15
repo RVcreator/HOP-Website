@@ -252,6 +252,10 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
 @media(max-width:52rem){.hop-videos .hop-video-grid{grid-auto-columns:calc((100% - 1.6rem) / 2)}}
 @media(max-width:40rem){.hop-videos .hop-video-grid{grid-auto-columns:90%;gap:1rem}}
 .footer-social{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+.other-sponsorship{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#sponsor-options .other-sponsorship label,.other-total-label{display:block;border:0;padding:0;margin:0 0 .25rem;font-size:.86rem;font-weight:bold;cursor:default}
+#sponsor-options .other-sponsorship input,.other-sponsorship output{width:100%;min-height:44px;padding:.45rem .6rem;border-radius:.5rem}
+.other-sponsorship output{display:block;border:1px solid var(--line);background:var(--mist);font-weight:bold;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -461,7 +465,11 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
           <div class="preset" aria-label="Suggested amounts"><button class="chip" type="button" data-amount="25">$25</button><button class="chip" type="button" data-amount="50">$50</button><button class="chip" type="button" data-amount="100">$100</button><button class="chip" type="button" data-amount="">Other</button></div>
           <label>Your gift in USD<input id="amount" type="number" min="1" step=".01" value="100" required disabled></label>
         </div>
-        <fieldset id="sponsor-options" disabled><legend>Number of children</legend><label><input type="radio" name="children" value="1" checked><span><strong>$120</strong><small>1 child</small></span></label><label><input type="radio" name="children" value="2" ><span><strong>$240</strong><small>2 children</small></span></label><label><input type="radio" name="children" value="3" ><span><strong>$360</strong><small>3 children</small></span></label></fieldset><p class="small" id="sponsor-note" aria-live="polite"></p>
+        <fieldset id="sponsor-options" disabled><legend>Number of children</legend><label><input type="radio" name="children" value="1" checked><span><strong>$120</strong><small>1 child</small></span></label><label><input type="radio" name="children" value="2" ><span><strong>$240</strong><small>2 children</small></span></label><label><input type="radio" name="children" value="3" ><span><strong>$360</strong><small>3 children</small></span></label><label><input type="radio" name="children" value="other"><span><strong>Other</strong><small>4 or more children</small></span></label>
+          <div id="other-sponsorship" class="other-sponsorship" hidden>
+            <div><label for="other-children">Number of children</label><input id="other-children" type="number" min="4" step="1" value="4" required disabled></div>
+            <div><span class="other-total-label">Total</span><output id="other-price" for="other-children" aria-live="polite"></output></div>
+          </div></fieldset><p class="small" id="sponsor-note" aria-live="polite"></p>
         <button id="donate-now" class="btn cta" type="submit" hidden>Donate now →</button>
         <a id="give-direct" class="btn cta" href="https://wipahs.org/how-to-donate.html">Continue to WIPAHS →</a>
       </form>
@@ -542,7 +550,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
      photo (approved URL or data URI), alt, and reference (public-safe code). Use \u003c for any less-than signs in JSON. -->
 <script type="application/json" id="slide-data">[{"src": "assets/hop-home.webp", "title": "A place to belong.", "alt": "Children holding flowers outside with a caregiver", "cat": "Our home", "lead": "A place to", "em": "belong.", "position": "69% 62%"}, {"src": "assets/hop-learning.webp", "title": "Every lesson opens a door.", "alt": "A child writing in a notebook", "cat": "Education", "lead": "Every lesson opens", "em": "a door.", "position": "45% 61%"}, {"src": "assets/hop-together.webp", "title": "Make room for joy.", "alt": "Children taking part in a group activity", "cat": "Community", "lead": "Make room", "em": "for joy.", "position": "55% 48%"}, {"src": "assets/hop-school.webp", "title": "Ready to learn. Free to dream.", "alt": "Children in school uniforms standing together", "cat": "Education", "lead": "Ready to learn.", "em": "Free to dream.", "position": "55% 45%"}, {"src": "assets/hop-care.webp", "title": "Steady care. Brighter days.", "alt": "Children standing together indoors", "cat": "Care", "lead": "Steady care.", "em": "Brighter days.", "position": "54% 42%"}, {"src": "assets/hop-community.webp", "title": "Together, we grow.", "alt": "Children gathered outdoors", "cat": "Community", "lead": "Together,", "em": "we grow.", "position": "56% 46%"}, {"src": "assets/hop-childhood.webp", "title": "Let childhood be childhood.", "alt": "A child looking to the side during a group activity", "cat": "Community", "lead": "Let childhood", "em": "be childhood.", "position": "47% 42%"}]</script>
 <script type="application/json" id="profile-data">[]</script>
-<script src="assets/gifts.js"></script>
+<script src="assets/gifts.js?v=2"></script>
 <script>
 const get = id => document.getElementById(id);
 const nav = get('nav');
@@ -774,13 +782,25 @@ const modeButtons = [...document.querySelectorAll('[data-mode]')];
 const sponsorship = get('sponsor-options');
 const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
 function updateSponsorship() {
-  for (const radio of sponsorship.querySelectorAll('input')) {
+  for (const radio of sponsorship.querySelectorAll('input[type="radio"]:not([value="other"])')) {
     radio.parentElement.querySelector('strong').textContent = usd.format(HopGifts.amount(mode, Number(radio.value)));
   }
+  const quantity = get('other-children');
+  const custom = mode !== 'once' && sponsorship.querySelector(':checked').value === 'other';
+  get('other-sponsorship').hidden = !custom;
+  quantity.disabled = !custom;
+  const total = HopGifts.amount(mode, quantity.valueAsNumber);
+  const valid = quantity.validity.valid && Number.isSafeInteger(total);
+  quantity.setCustomValidity(custom && Number.isFinite(quantity.valueAsNumber) && !Number.isSafeInteger(total) ? 'Enter a smaller whole number.' : '');
+  get('other-price').textContent = custom && valid ? usd.format(total) + (mode === 'annual' ? ' / year' : ' / month') : '—';
   get('sponsor-note').hidden = mode === 'once';
   get('sponsor-note').textContent = mode === 'annual' ? 'One annual payment.' : 'Per month.';
 }
 sponsorship.addEventListener('change', updateSponsorship);
+get('other-children').addEventListener('input', () => {
+  get('other-children').setCustomValidity('');
+  updateSponsorship();
+});
 function setMode(value) {
   mode = value;
   const once = value === 'once';
@@ -816,7 +836,8 @@ get('gift-form').addEventListener('submit', event => {
     params.set('amount', String(get('amount').valueAsNumber));
     params.set('purpose', get('cause').value);
   } else {
-    params.set('children', sponsorship.querySelector(':checked').value);
+    const selected = sponsorship.querySelector(':checked').value;
+    params.set('children', selected === 'other' ? get('other-children').valueAsNumber : selected);
   }
   location.href = 'checkout.html?' + params;
 });

@@ -1,7 +1,7 @@
 'use strict';
 window.HopGifts = {
   amount(mode, children) {
-    return (mode === 'annual' ? [1440, 2880, 4320] : [120, 240, 360])[children - 1];
+    return children * (mode === 'annual' ? 1440 : 120);
   },
   read(params) {
     const mode = params.get('mode');
@@ -14,7 +14,7 @@ window.HopGifts = {
       return {mode, amount, purpose};
     }
     const children = Number(params.get('children'));
-    if (!['sponsor', 'annual'].includes(mode) || ![1, 2, 3].includes(children)) return null;
+    if (!['sponsor', 'annual'].includes(mode) || !Number.isSafeInteger(children) || children < 1 || !Number.isSafeInteger(this.amount(mode, children))) return null;
     return {mode, children, amount:this.amount(mode, children), purpose:'Child sponsorship'};
   }
 };
