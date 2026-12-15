@@ -245,10 +245,13 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
 .hop-video-controls{display:flex;gap:.55rem}
 .hop-video-controls button{width:44px;padding:0}
 .hop-video-controls button:disabled{opacity:.45;cursor:default}
-.hop-videos .hop-video-grid{grid-auto-flow:column;grid-auto-columns:calc((100% - 1.6rem) / 2);grid-template-columns:none;gap:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-color:#a8bfd1 transparent}
+.hop-videos .hop-video-grid{grid-auto-flow:column;grid-auto-columns:calc((100% - 3.2rem) / 3);grid-template-columns:none;gap:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-color:#a8bfd1 transparent}
 .hop-video-card{scroll-snap-align:start}
 .hop-video-details{padding:1.3rem 1.5rem}
+ .gallery-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem}
+@media(max-width:52rem){.hop-videos .hop-video-grid{grid-auto-columns:calc((100% - 1.6rem) / 2)}}
 @media(max-width:40rem){.hop-videos .hop-video-grid{grid-auto-columns:90%;gap:1rem}}
+.footer-social{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
 </style>
 </head>
 <body>
@@ -384,7 +387,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
   <p class="copy">Explore everyday life at the home and activities in the wider community.</p>
   <div id="home-photos" class="grid"></div>
   <noscript><p>Visit the <a href="https://wipahs.org/#gallery">WIPAHS gallery</a>.</p></noscript>
-  <div class="actions"><a class="chip" href="#gallery/all">View all photos →</a><a class="chip" href="#videos">Explore Our Voices →</a><a href="#give" data-sponsor>Support the home →</a></div>
+  <div class="actions"><a class="chip" href="#gallery/all">View all photos →</a><a href="#give" data-sponsor>Support the home →</a></div>
 </section>
 
 <section id="videos" class="tone block hop-videos" aria-labelledby="hop-videos-title">
@@ -494,7 +497,10 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
   <a href="#home">← Back to home</a>
   <div class="cta"><span class="kicker">The photo journal</span><h1 id="gallery-title" tabindex="-1">Care you <em>can see.</em></h1></div>
   <p class="copy">Browse moments from the home and the wider community.</p>
-  <div class="filters" id="gallery-filters" aria-label="Filter photos"></div>
+  <div class="gallery-tools">
+    <div class="filters" id="gallery-filters" aria-label="Filter photos"></div>
+    <a class="chip" href="#videos">Explore Our Voices →</a>
+  </div>
   <p id="gallery-status" class="small" role="status"></p>
   <div id="all-photos" class="grid"></div>
   <div class="cta"><a class="btn" href="#give" data-sponsor>Sponsor a child →</a></div>
@@ -520,7 +526,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
         <a href="#give" data-sponsor>Sponsor a child →</a>
       </div>
     </div>
-    <div class="footer-bottom"><span>© Haven of Peace Home</span><a href="https://wipahs.org/">A WIPAHS initiative ↗</a></div>
+    <div class="footer-bottom"><span>© Haven of Peace Home</span><div class="footer-social"><a href="https://www.instagram.com/havenofpeacehome/?hl=en">Instagram</a><a href="https://www.facebook.com/havenofpeacehometz/">Facebook</a></div><a href="https://wipahs.org/">A WIPAHS initiative ↗</a></div>
   </div>
 </footer>
 
