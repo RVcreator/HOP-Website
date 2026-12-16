@@ -262,6 +262,17 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
 .social-instagram::before{content:"";width:.39rem;height:.39rem;border:1px solid currentColor;border-radius:50%}
 .social-instagram::after{content:"";position:absolute;top:.11rem;right:.11rem;width:.14rem;height:.14rem;background:currentColor;border-radius:50%}
 .social-facebook{background:#d3e5f4;color:var(--navy);border-radius:50%;font:bold .95rem/1 Arial,sans-serif}
+.hop-events-heading{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.hop-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.6rem}
+.hop-event{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:white}
+.hop-event img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hop-event-copy{display:flex;flex:1;flex-direction:column;padding:1.25rem}
+.hop-event time{display:block;color:var(--body);font-size:.86rem;margin-bottom:.45rem}
+.hop-event h3{font-size:1.3rem}
+.hop-event p{color:var(--body)}
+.hop-event-copy a{align-self:start;margin-top:auto;font-weight:650;color:var(--blue)}
+@media(max-width:52rem){.hop-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:36rem){.hop-event-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -273,7 +284,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
     <button id="menu" class="chip" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav" aria-label="Main navigation">
       <a href="#story">Our story</a><a href="#work">What we do</a><a href="#gallery">Gallery</a>
-      <a href="#videos">Our Voices</a><a href="#questions">Your questions</a>
+      <a href="#videos">Our Voices</a><a href="#events">Events</a><a href="#questions">Your questions</a>
     </nav>
     <a class="btn" href="#give" data-sponsor> Sponsor a child <span aria-hidden="true">→</span></a>
   </div>
@@ -398,6 +409,42 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
   <div id="home-photos" class="grid"></div>
   <noscript><p>Visit the <a href="https://wipahs.co.tz/#gallery">WIPAHS gallery</a>.</p></noscript>
   <div class="actions"><a class="chip" href="#gallery/all">View all photos →</a><a href="#give" data-sponsor>Support the home →</a></div>
+</section>
+
+<section id="events" class="wrap block hop-events" aria-labelledby="hop-events-title">
+  <div class="hop-events-heading">
+    <h2 id="hop-events-title">Events at <em>Haven of Peace.</em></h2>
+    <a class="chip" href="https://www.instagram.com/havenofpeacehome/">Follow HOP on Instagram →</a>
+  </div>
+  <div class="hop-event-grid">
+    <article class="hop-event">
+      <img src="assets/events/DgzZyPJBZqD.webp" alt="" width="760" height="570" loading="lazy">
+      <div class="hop-event-copy">
+        <time datetime="2026-12-11">11 December 2026</time>
+        <h3>Five days of caregiver training</h3>
+        <p>HOP’s Ta’leem and Tarbiyah team took part in five days of training to strengthen how they teach, guide and care for children.</p>
+        <a href="https://www.instagram.com/p/DgzZyPJBZqD/" aria-label="View Five days of caregiver training on Instagram">View on Instagram →</a>
+      </div>
+    </article>
+    <article class="hop-event">
+      <img src="assets/events/DgraCUXiKGz.webp" alt="" width="760" height="570" loading="lazy">
+      <div class="hop-event-copy">
+        <time datetime="2026-12-08">8 December 2026</time>
+        <h3>Preparing for adulthood</h3>
+        <p>HOP shared how it helps children understand their emotions, navigate new experiences and take responsibility for their choices as they grow.</p>
+        <a href="https://www.instagram.com/p/DgraCUXiKGz/" aria-label="View Preparing for adulthood on Instagram">View on Instagram →</a>
+      </div>
+    </article>
+    <article class="hop-event">
+      <img src="assets/events/DgfIB-nCBqN.webp" alt="" width="760" height="570" loading="lazy">
+      <div class="hop-event-copy">
+        <time datetime="2026-12-03">3 December 2026</time>
+        <h3>Celebrating Islamic Mother’s Day</h3>
+        <p>HOP marked the birth anniversary of Sayyidah Fatimah and thanked the caregivers and supporters who help nurture the children.</p>
+        <a href="https://www.instagram.com/p/DgfIB-nCBqN/" aria-label="View Celebrating Islamic Mother’s Day on Instagram">View on Instagram →</a>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section id="videos" class="tone block hop-videos" aria-labelledby="hop-videos-title">
