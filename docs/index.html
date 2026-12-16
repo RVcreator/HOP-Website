@@ -256,6 +256,12 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
 #sponsor-options .other-sponsorship label,.other-total-label{display:block;border:0;padding:0;margin:0 0 .25rem;font-size:.86rem;font-weight:bold;cursor:default}
 #sponsor-options .other-sponsorship input,.other-sponsorship output{width:100%;min-height:44px;padding:.45rem .6rem;border-radius:.5rem}
 .other-sponsorship output{display:block;border:1px solid var(--line);background:var(--mist);font-weight:bold;overflow-wrap:anywhere}
+.footer-social a{display:inline-flex;align-items:center;gap:.4rem}
+.social-instagram,.social-facebook{display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;flex:none}
+.social-instagram{position:relative;border:1.5px solid currentColor;border-radius:.3rem}
+.social-instagram::before{content:"";width:.39rem;height:.39rem;border:1px solid currentColor;border-radius:50%}
+.social-instagram::after{content:"";position:absolute;top:.11rem;right:.11rem;width:.14rem;height:.14rem;background:currentColor;border-radius:50%}
+.social-facebook{background:#d3e5f4;color:var(--navy);border-radius:50%;font:bold .95rem/1 Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -390,7 +396,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
   <h2>Care you <em>can see.</em></h2>
   <p class="copy">Explore everyday life at the home and activities in the wider community.</p>
   <div id="home-photos" class="grid"></div>
-  <noscript><p>Visit the <a href="https://wipahs.org/#gallery">WIPAHS gallery</a>.</p></noscript>
+  <noscript><p>Visit the <a href="https://wipahs.co.tz/#gallery">WIPAHS gallery</a>.</p></noscript>
   <div class="actions"><a class="chip" href="#gallery/all">View all photos →</a><a href="#give" data-sponsor>Support the home →</a></div>
 </section>
 
@@ -473,7 +479,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
             <div><span class="other-total-label">Total</span><output id="other-price" for="other-children" aria-live="polite"></output></div>
           </div></fieldset><p class="small" id="sponsor-note" aria-live="polite"></p>
         <button id="donate-now" class="btn cta" type="submit" hidden>Donate now →</button>
-        <a id="give-direct" class="btn cta" href="https://wipahs.org/how-to-donate.html">Continue to WIPAHS →</a>
+        <a id="give-direct" class="btn cta" href="https://wipahs.co.tz/how-to-donate.html">Continue to WIPAHS →</a>
       </form>
     </div>
   </div>
@@ -536,7 +542,7 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
         <a href="#give" data-sponsor>Sponsor a child →</a>
       </div>
     </div>
-    <div class="footer-bottom"><span>© Haven of Peace Home</span><div class="footer-social"><a href="https://www.instagram.com/havenofpeacehome/?hl=en">Instagram</a><a href="https://www.facebook.com/havenofpeacehometz/">Facebook</a></div><a href="https://wipahs.org/">A WIPAHS initiative ↗</a></div>
+    <div class="footer-bottom"><span>© Haven of Peace Home</span><div class="footer-social"><a href="https://www.instagram.com/havenofpeacehome/?hl=en"><span class="social-instagram" aria-hidden="true"></span>Instagram</a><a href="https://www.facebook.com/havenofpeacehometz/"><span class="social-facebook" aria-hidden="true">f</span>Facebook</a></div><a href="https://wipahs.co.tz/">A WIPAHS initiative ↗</a></div>
   </div>
 </footer>
 
@@ -785,13 +791,25 @@ const sponsorship = get('sponsor-options');
 const currencySelect = get('gift-currency');
 let currency = HopGifts.currency(new URLSearchParams(location.search).get('currency'));
 currencySelect.value = currency;
+const fixedGiftPresets = {USD: [25, 50, 100], TZS: [10000, 25000, 50000], GBP: [25, 50, 100]};
+function isWhereMostNeeded() {
+  return get('cause').value === 'Where most needed';
+}
+function presetAmount(value) {
+  const index = [25, 50, 100].indexOf(Number(value));
+  return isWhereMostNeeded() ? fixedGiftPresets[currency][index] : HopGifts.convert(Number(value), 'USD', currency);
+}
+get('cause').addEventListener('change', () => {
+  if (isWhereMostNeeded()) get('amount').value = fixedGiftPresets[currency][1];
+  updateCurrency();
+});
 function updateCurrency() {
   get('gift-amount-label').textContent = 'Your gift in ' + currency;
   get('amount').step = currency === 'TZS' ? '1' : '.01';
   get('amount').max = HopGifts.maxAmount;
-  get('currency-note').hidden = currency === 'USD';
+  get('currency-note').hidden = currency === 'USD' || (mode === 'once' && isWhereMostNeeded());
   for (const button of document.querySelectorAll('[data-amount]:not([data-amount=""])')) {
-    button.textContent = HopGifts.format(HopGifts.convert(Number(button.dataset.amount), 'USD', currency), currency);
+    button.textContent = HopGifts.format(presetAmount(button.dataset.amount), currency);
   }
   updateSponsorship();
 }
@@ -799,7 +817,9 @@ currencySelect.addEventListener('change', () => {
   const previous = currency;
   currency = currencySelect.value;
   const amount = get('amount');
-  if (Number.isFinite(amount.valueAsNumber)) {
+  if (mode === 'once' && isWhereMostNeeded()) {
+    amount.value = fixedGiftPresets[currency][1];
+  } else if (Number.isFinite(amount.valueAsNumber)) {
     amount.value = HopGifts.convert(amount.valueAsNumber, previous, currency);
   }
   updateCurrency();
@@ -831,7 +851,7 @@ function setMode(value) {
   get('amount').disabled = !once;
   sponsorship.hidden = once;
   sponsorship.disabled = once;
-  updateSponsorship();
+  updateCurrency();
   get('match-note').textContent = once ? '' : match;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === value));
 }
@@ -849,7 +869,7 @@ document.addEventListener('click', event => {
   }
 });
 for (const button of document.querySelectorAll('[data-amount]')) button.onclick = () => {
-  get('amount').value = button.dataset.amount ? HopGifts.convert(Number(button.dataset.amount), 'USD', currency) : '';
+  get('amount').value = button.dataset.amount ? presetAmount(button.dataset.amount) : '';
   if (!button.dataset.amount) get('amount').focus();
 };
 get('gift-form').addEventListener('submit', event => {
@@ -864,8 +884,7 @@ get('gift-form').addEventListener('submit', event => {
   }
   location.href = 'checkout.html?' + params;
 });
-get('amount').value = HopGifts.convert(100, 'USD', currency);
-updateCurrency();
+get('amount').value = fixedGiftPresets[currency][1];
 setMode('sponsor');
 get('donate-now').hidden = false;
 get('give-direct').hidden = true;

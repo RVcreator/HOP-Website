@@ -17,7 +17,7 @@ if (gift) {
     get('payment-copy').textContent = 'Continue to the WIPAHS checkout to enter your details and view payment options.';
     const purpose = 'Haven of Peace · ' + gift.purpose + (monthly ? ' (' + gift.children + (gift.children === 1 ? ' child)' : ' children)') : '');
     const params = new URLSearchParams({amount: String(gift.amount),currency:gift.currency,cause:purpose,frequency:monthly ? 'monthly' : 'once'});
-    get('payment-link').href = 'https://wipahs.org/checkout.html?' + params;
+    get('payment-link').href = 'https://wipahs.co.tz/checkout.html?' + params;
   }
   get('invalid').hidden = true;
   get('checkout').hidden = false;
