@@ -817,7 +817,7 @@ currencySelect.addEventListener('change', () => {
   const previous = currency;
   currency = currencySelect.value;
   const amount = get('amount');
-  if (mode === 'once' && isWhereMostNeeded()) {
+  if (isWhereMostNeeded()) {
     amount.value = fixedGiftPresets[currency][1];
   } else if (Number.isFinite(amount.valueAsNumber)) {
     amount.value = HopGifts.convert(amount.valueAsNumber, previous, currency);
