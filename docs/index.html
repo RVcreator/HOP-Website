@@ -273,18 +273,22 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
 .hop-event-copy a{align-self:start;margin-top:auto;font-weight:650;color:var(--blue)}
 @media(max-width:52rem){.hop-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:36rem){.hop-event-grid{grid-template-columns:1fr}}
-.student-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.6rem;align-items:start}
-.student-card{overflow:hidden;border:1px solid var(--line);border-radius:1.25rem;background:white;box-shadow:0 10px 30px #102f4b0a}
-.student-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.student-copy{padding:1.2rem 1.25rem 1.35rem}
-.student-bubble{display:inline-block;background:#e5f2ff;color:var(--navy);border-radius:2rem;padding:.24rem .75rem;margin-bottom:.7rem;font-size:.84rem;font-weight:700}
-.student-copy h3{font-size:1.35rem}
-.student-copy p{color:var(--body)}
-.student-copy details{padding:.62rem .8rem;background:var(--mist);border:1px solid var(--line);border-radius:.85rem}
-.student-copy summary{color:var(--blue);padding:.16rem 0}
-.student-copy details p{margin-bottom:0}
-@media(max-width:58rem){.student-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:38rem){.student-grid{grid-template-columns:1fr}}
+.student-story{background:var(--mist)}
+.student-intro,.student-return{display:grid;grid-template-columns:1.07fr .93fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.student-opening p,.student-return-copy p{max-width:58ch}
+.student-group{margin:0;overflow:hidden;border-radius:48% 48% 2rem 2rem;background:#dbe7ef}
+.student-group img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;object-position:center 69%}
+.student-pathways{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin-block:clamp(1.5rem,4vw,3rem);align-items:start}
+.student-path{padding:1rem 1.35rem;border:1px solid var(--line);border-radius:1.6rem;background:white}
+.student-path summary{cursor:pointer;color:var(--navy);padding:.25rem 0}
+.student-path summary span{display:block;color:var(--blue);margin:.3rem 0 0 1rem;font-size:.9rem}
+.student-path p{margin:.7rem 0 .2rem}
+.student-collage{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.student-collage img{width:100%;aspect-ratio:1.2;object-fit:cover;object-position:center 45%;border-radius:2rem .65rem 2rem .65rem}
+.student-collage img:nth-child(even){border-radius:.65rem 2rem .65rem 2rem}
+.student-return-copy{padding:clamp(1.25rem,3vw,2rem);background:white;border-radius:2rem}
+.student-return-copy h3{font-size:clamp(1.45rem,3vw,2.35rem)}
+@media(max-width:50rem){.student-intro,.student-return,.student-pathways{grid-template-columns:1fr}.student-group{max-width:34rem;width:100%;justify-self:center}}
 </style>
 </head>
 <body>
@@ -414,47 +418,41 @@ nav a,button,.btn,.chip{font-family:"Segoe UI",system-ui,sans-serif;font-weight:
   </div>
 </section>
 
-<section id="students" class="tone block hop-students" aria-labelledby="students-title">
+<section id="students" class="student-story block" aria-labelledby="students-title">
   <div class="wrap">
-    <h2 id="students-title">Our students <em>today.</em></h2>
-    <p class="copy">Meet the next chapter of HOP through college, university and hands-on learning.</p>
-    <div class="student-grid">
-      <article class="student-card">
-        <img src="assets/students/university-study.webp" alt="Student working with clinical equipment" style="object-position:40% 60%" loading="lazy">
-        <div class="student-copy">
-          <span class="student-bubble">University</span>
-          <h3>BSc pathways</h3>
-          <p>The course list includes BSc programmes in Renal Dialysis (Honours) and Anaesthesia and Critical Care.</p>
-          <details>
-            <summary>What university life looks like</summary>
-            <p>The 2025–2026 progress report follows three students at Parul University in India. Alongside their studies, they moved into shared apartments and took on budgeting, cooking and household responsibilities. University visits to Manali and the Taj Mahal gave them opportunities to learn beyond the classroom.</p>
-          </details>
-        </div>
-      </article>
-      <article class="student-card">
-        <img src="assets/students/diploma-pathways.webp" alt="Student working with clinical equipment" style="object-position:50% 45%" loading="lazy">
-        <div class="student-copy">
-          <span class="student-bubble">College & diploma</span>
-          <h3>Diploma pathways</h3>
-          <p>Students are pursuing diplomas in Renal Dialysis and Anaesthesia and Critical Care.</p>
-          <details>
-            <summary>What they’re studying</summary>
-            <p>Renal Dialysis focuses on care for patients who need dialysis. Anaesthesia and Critical Care focuses on supporting patients during procedures and when they need close monitoring.</p>
-          </details>
-        </div>
-      </article>
-      <article class="student-card">
-        <img src="assets/students/clinical-placement.webp" alt="Student working with clinical equipment" style="object-position:50% 42%" loading="lazy">
-        <div class="student-copy">
-          <span class="student-bubble">Practical experience</span>
-          <h3>From class to hospital</h3>
-          <p>Three Parul University students undertook an internship at Mlonganzila Hospital during their May–June 2026 visit to Dar es Salaam.</p>
-          <details>
-            <summary>What happened next</summary>
-            <p>The placement gave them a chance to relate what they had learned to a professional setting. While home, they also ran workshops for younger children during Muharram. They then returned to India to resume their studies.</p>
-          </details>
-        </div>
-      </article>
+    <div class="student-intro">
+      <div class="student-opening">
+        <h2 id="students-title">From Haven of Peace <em>to India.</em></h2>
+        <p class="lead">Six HOP students are pursuing BSc studies in India, building skills for a future in healthcare.</p>
+        <p>For Nuriat, Mwajuma and Yusupho, life at Parul University has meant discovering a new country and learning to live more independently. Between classes and visits to Manali and the Taj Mahal, they’ve learned to shop, cook and share a household budget.</p>
+        <a class="chip" href="#student-pathways">Meet the students ↓</a>
+      </div>
+      <figure class="student-group">
+        <img src="assets/students/india-group.webp" alt="Six Haven of Peace students together at an airport" loading="lazy">
+      </figure>
+    </div>
+    <div id="student-pathways" class="student-pathways">
+      <details class="student-path">
+        <summary><strong>Renal Dialysis</strong><span>Nuriat, Yusupho and Abubakari</span></summary>
+        <p>Nuriat, Yusupho and Abubakari are studying renal dialysis, learning how treatment supports people whose kidneys can no longer do that work on their own.</p>
+      </details>
+      <details class="student-path">
+        <summary><strong>Anaesthesia and Critical Care</strong><span>Mwajuma, Ramadhani and Yassar</span></summary>
+        <p>Mwajuma, Ramadhani and Yassar are studying how to support patients through procedures and care for people who need close monitoring.</p>
+      </details>
+    </div>
+    <div class="student-return">
+      <div class="student-collage" aria-label="Photos of students during clinical learning">
+        <img src="assets/students/university-study.webp" alt="A student looks through an eye examination instrument" loading="lazy">
+        <img src="assets/students/clinic-ultrasound.webp" alt="A student beside an ultrasound machine" loading="lazy">
+        <img src="assets/students/clinical-placement.webp" alt="A student adjusts clinical equipment" loading="lazy">
+        <img src="assets/students/clinical-workstation.webp" alt="A student seated at a clinical workstation" loading="lazy">
+      </div>
+      <div class="student-return-copy">
+        <h3>A visit home, a first step into hospital work</h3>
+        <p>When Nuriat, Mwajuma and Yusupho returned to Dar es Salaam in May and June 2026, they put their classroom learning into practice at Mlonganzila Hospital. Back at HOP, they reconnected with their friends and matrons and ran workshops for younger children during Muharram.</p>
+        <p>They then headed back to India to continue their studies, with hospital experience to draw on in the classroom.</p>
+      </div>
     </div>
   </div>
 </section>
